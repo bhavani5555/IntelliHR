@@ -1,232 +1,238 @@
 # IntelliHR – Enterprise HR Management System
 
-IntelliHR is a full-stack Enterprise Human Resource Management System developed to streamline HR operations and improve employee management through a centralized platform. It provides dedicated functionalities for administrators, HR professionals, employees, and job candidates, along with AI-powered assistance.
+IntelliHR is a full-stack Human Resource Management System developed to simplify and centralize organizational HR operations. It provides role-based access for Administrators, HR professionals, Managers, Employees, and external Job Candidates.
 
-The application integrates a React frontend, Spring Boot backend, MySQL database, and Spring AI to deliver a comprehensive HR management solution.
-
-## Project Objectives
-
-- Centralize HR operations and employee information.
-- Simplify HR workflows and administrative activities.
-- Implement secure authentication and role-based authorization.
-- Improve recruitment and candidate application management.
-- Provide employee self-service functionalities.
-- Manage attendance, leaves, payroll, onboarding, and performance.
-- Integrate AI-powered assistance into HR operations.
+Built using React, Java Spring Boot, MySQL, and Spring AI, IntelliHR integrates employee management, attendance, leave management, payroll, recruitment, onboarding, performance management, and AI-powered HR assistance into one platform.
 
 ## Key Features
 
-### 1. Dashboard
-- Role-based dashboards for Admin, HR, and Employees.
-- Display relevant HR information and activities.
-- Provide quick access to application modules.
+### 1. Role-Based Dashboards
+- Dedicated dashboards based on user roles.
+- Role-specific navigation and permissions.
+- Centralized access to HR operations.
 
 ### 2. Employee Management
 - Create and manage employee records.
-- View employee details and profiles.
-- Search, filter, and paginate employee records.
-- Manage employee status.
-- Organize employees by department and designation.
+- Maintain employee profiles and employment information.
+- Manage departments and employee assignments.
+- Configure manager-to-employee reporting relationships.
 
-### 3. Department Management
-- Create and manage departments.
-- Update department information.
-- Organize employees based on departments.
+### 3. Manager Dashboard
+- View assigned team members.
+- Monitor team attendance.
+- Review and approve or reject team leave requests.
+- Create and monitor performance reviews for direct reports.
+- Access restricted team-level information.
 
 ### 4. Attendance Management
-- Manage employee attendance information.
-- Monitor attendance records.
-- Access attendance-related functionalities.
+- Employee check-in and check-out.
+- Attendance history and summaries.
+- HR/Admin attendance management.
+- Manager access restricted to direct reports.
 
 ### 5. Leave Management
-- Manage employee leave requests.
-- Handle leave-related workflows.
-- Access leave management functionalities.
+- Employee leave applications.
+- Leave balance management.
+- HR/Admin leave administration.
+- Manager approval and rejection of direct-report leave requests.
+- Role-based notifications.
 
 ### 6. Payroll Management
-- Manage payroll-related employee information.
-- Organize payroll management activities.
+- Create and manage monthly payroll records.
+- Gross and net salary calculations.
+- Payroll processing and payment tracking.
+- Payroll history and dashboard summaries.
+- Employee access restricted to personal payroll records.
 
 ### 7. Recruitment Management
-- Create and manage job postings.
-- Manage candidate applications.
-- Review candidate profiles and resumes.
-- Manage recruitment workflows.
-- Organize interview-related activities.
+- Create and manage job openings.
+- Candidate and application management.
+- Interview scheduling.
+- Interview questions and feedback.
+- Recruitment statistics and application tracking.
 
 ### 8. Candidate Portal
 - Candidate registration and login.
-- Manage candidate profiles.
-- Upload resumes.
+- Candidate profile management.
+- PDF resume upload.
 - Browse available job opportunities.
-- Apply for job postings.
-- Track candidate application workflows.
+- Apply for jobs and track application status.
 
-### 9. Onboarding
-- Manage employee onboarding activities.
-- Organize onboarding processes.
+### 9. Onboarding Management
+- Create and assign onboarding tasks.
+- Track employee onboarding progress.
+- Manage task statuses.
 
 ### 10. Performance Management
-- Manage performance-related employee activities.
-- Organize employee performance information.
+- Create and manage employee performance reviews.
+- Manager-specific team reviews.
+- Employee performance acknowledgement.
+- Role-based review access.
 
-### 11. Document Management
-- Manage employee-related documents.
-- Access document management functionalities.
+### 11. AI-Powered HR Assistant
+- AI-powered HR policy question answering.
+- HR policy document upload and management for Admin/HR.
+- Document processing and text extraction.
+- Retrieval-Augmented Generation (RAG).
+- Semantic search using embeddings.
+- Conversation history.
+- Google Gemini integration through Spring AI.
 
-### 12. Audit Logs
-- Track application-related activities.
-- Access audit log records.
+### 12. Additional Features
+- Employee document management.
+- Notifications.
+- Audit logs.
+- User settings and theme preferences.
 
-### 13. AI Assistant
-- AI-powered assistance integrated into IntelliHR.
-- Leverage Spring AI for AI-related application functionality.
+## User Roles and Access
 
-### 14. Settings
-- Manage account-related settings.
-- Customize application appearance.
-- Access application preferences.
+| Role | Responsibilities |
+|---|---|
+| ADMIN | System administration and overall management. |
+| HR | Employee management, recruitment, payroll, onboarding, and HR operations. |
+| MANAGER | Direct-report attendance, leave approvals, and performance management. |
+| EMPLOYEE | Personal profile, attendance, leave, payroll, and self-service features. |
+| CANDIDATE | Careers portal, profile, resume, and job applications. |
 
-## Technologies Used
+Backend resources are protected using authentication and role-based authorization. Managers can access only their assigned team data.
+
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| React | Frontend user interface development |
-| JavaScript | Frontend application functionality |
-| HTML5 | Web page structure |
-| CSS3 | Styling and responsive design |
-| Vite | Frontend development and build tool |
 | Java 21 | Backend development |
-| Spring Boot | Backend application framework |
+| Spring Boot | Backend framework |
 | Spring MVC | REST API development |
-| Spring Security | Application security and authorization |
-| JWT | Authentication |
-| Spring Data JPA | Database access and persistence |
+| Spring Security | Authentication and authorization |
+| JWT | Token-based authentication |
+| Spring Data JPA | Database persistence |
 | Hibernate | ORM |
-| MySQL | Relational database |
 | Spring AI | AI integration |
-| Maven | Backend build and dependency management |
+| Google Gemini | Generative AI |
+| React | Frontend development |
+| JavaScript | Frontend functionality |
+| HTML5 & CSS3 | UI and styling |
+| Vite | Frontend build tool |
+| MySQL 8 | Relational database |
+| Maven | Build management |
 | Postman | API testing |
-| MySQL Workbench | Database management |
-| Git | Version control |
-| GitHub | Source code hosting |
+| Git & GitHub | Version control |
 
-## Repository Structure
+## Project Structure
 
 ```text
 IntelliHR/
 ├── backend/
 │   ├── src/
+│   │   └── main/
+│   │       ├── java/
+│   │       └── resources/
 │   ├── pom.xml
 │   └── mvnw.cmd
+│
 ├── frontend/
 │   ├── public/
 │   ├── src/
+│   │   ├── pages/
+│   │   ├── components/
+│   │   └── services/
 │   ├── package.json
 │   └── vite.config.js
+│
 ├── images/
 └── README.md
 ```
 
-## User Roles
-
-| Role | Description |
-|---|---|
-| ADMIN | Administrative access to system management functionalities. |
-| HR | Access to HR operations, employee management, recruitment, and related modules. |
-| EMPLOYEE | Access to employee-related features and permitted self-service functionalities. |
-| CANDIDATE | Access to the candidate portal, profile management, and job application functionalities. |
-
-## Requirements
+## Prerequisites
 
 - Java 21
 - MySQL 8
-- Node.js
-- npm
+- Node.js and npm
 - Git
 - MySQL Workbench (recommended)
 
 ## Installation and Setup
 
-Follow these steps to run IntelliHR locally.
-
-### Step 1 – Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/bhavani5555/IntelliHR.git
-```
-
-### Step 2 – Navigate to the Project
-
-```bash
 cd IntelliHR
 ```
 
-### Step 3 – Backend Setup
+### 2. Database Configuration
 
-Navigate to the backend folder:
+Create a MySQL database:
 
-```bash
-cd backend
+```sql
+CREATE DATABASE intellihr_db;
 ```
 
-Configure your MySQL database and the required environment variables according to the backend configuration.
+Configure the database connection and required environment variables:
 
-Run the backend application on Windows:
+- `DB_PASSWORD`
+- `JWT_SECRET`
+- Gemini API key environment variable.
+
+Never commit database passwords, JWT secrets, or API keys to GitHub.
+
+### 3. Run the Backend
 
 ```powershell
+cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-### Step 4 – Frontend Setup
+Backend default address:
 
-Open another terminal and navigate to the frontend directory:
+`http://localhost:8080`
 
-```bash
-cd IntelliHR/frontend
-```
+### 4. Run the Frontend
 
-Install dependencies:
+Open another terminal:
 
-```bash
+```powershell
+cd frontend
 npm install
-```
-
-Start the frontend development server:
-
-```bash
 npm run dev
 ```
 
-Open the local URL provided by Vite in the terminal to access the frontend.
+Open the local URL displayed by Vite, usually:
 
-## Project Screenshots
+`http://localhost:5173`
 
-Application screenshots are organized in the [`images`](./images) folder.
+## Security
 
-The screenshots showcase IntelliHR dashboards, application modules, and user interfaces.
+- JWT-based authentication.
+- Spring Security authorization.
+- Role-based endpoint restrictions.
+- Manager access restricted to assigned team members.
+- Employee access restricted to personal records where applicable.
+- Protected candidate and HR workflows.
+- Sensitive credentials managed through environment variables.
 
-## Project Highlights
+## Testing
 
-- Developed a full-stack HR Management System using React and Spring Boot.
-- Implemented REST APIs for backend application functionalities.
-- Integrated JWT-based authentication and role-based access control.
-- Used MySQL for relational data persistence.
-- Developed dedicated modules for employee management and HR operations.
-- Implemented a dedicated Candidate Portal and recruitment workflow.
-- Integrated AI capabilities using Spring AI.
-- Organized the application into separate frontend and backend modules.
+Backend APIs are tested using Postman.
+
+Important workflows verified include:
+- Authentication and authorization.
+- Role-specific API access.
+- Employee and manager data isolation.
+- Attendance and leave workflows.
+- Payroll processing and payment workflows.
+- Recruitment and candidate operations.
+- Manager team management and performance reviews.
 
 ## Future Enhancements
 
-- Expand AI-powered HR assistance.
-- Enhance HR analytics and reporting.
-- Introduce additional HR workflow automation.
-- Improve reporting and dashboard insights.
-- Extend employee self-service capabilities.
+- Employee grievance and complaint management.
+- Advanced HR analytics and reporting.
+- Additional workflow automation.
+- Enhanced AI-powered HR capabilities.
 
 ## Developer
 
-Developed as a full-stack portfolio project to demonstrate application development using React, Java, Spring Boot, MySQL, Spring Security, and Spring AI.
+Developed as a full-stack portfolio project to demonstrate practical skills in Java, Spring Boot, React, MySQL, Spring Security, REST APIs, and Generative AI integration.
 
 **IntelliHR – Enterprise HR Management System**

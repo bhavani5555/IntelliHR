@@ -106,6 +106,32 @@ public class LeaveController {
         );
     }
 
+
+    @GetMapping("/team")
+    @PreAuthorize("hasRole('MANAGER')")
+    public ResponseEntity<List<LeaveResponse>> getTeamLeaves(
+            Authentication authentication
+    ) {
+        return ResponseEntity.ok(
+                leaveService.getTeamLeaves(authentication.getName())
+        );
+    }
+
+    @PatchMapping("/{id}/manager-review")
+    @PreAuthorize("hasRole('MANAGER')")
+    public ResponseEntity<LeaveResponse> reviewTeamLeave(
+            @PathVariable Long id,
+            @Valid @RequestBody LeaveReviewRequest request,
+            Authentication authentication
+    ) {
+        return ResponseEntity.ok(
+                leaveService.reviewTeamLeave(
+                        authentication.getName(),
+                        id,
+                        request
+                )
+        );
+    }
     @GetMapping("/status/{status}")
     @PreAuthorize("hasAnyRole('ADMIN', 'HR')")
     public ResponseEntity<List<LeaveResponse>> getLeavesByStatus(

@@ -2,6 +2,8 @@ package com.intellihr.leave.service;
 
 import com.intellihr.employee.entity.Employee;
 import com.intellihr.employee.repository.EmployeeRepository;
+import com.intellihr.auth.entity.UserRole;
+import com.intellihr.auth.repository.UserRepository;
 import com.intellihr.leave.dto.LeaveRequest;
 import com.intellihr.leave.dto.LeaveResponse;
 import com.intellihr.leave.dto.LeaveReviewRequest;
@@ -31,15 +33,18 @@ public class LeaveServiceImpl implements LeaveService {
 
     private final LeaveRepository leaveRepository;
     private final EmployeeRepository employeeRepository;
+    private final UserRepository userRepository;
     private final NotificationService notificationService;
 
     public LeaveServiceImpl(
             LeaveRepository leaveRepository,
             EmployeeRepository employeeRepository,
+            UserRepository userRepository,
             NotificationService notificationService
     ) {
         this.leaveRepository = leaveRepository;
         this.employeeRepository = employeeRepository;
+        this.userRepository = userRepository;
         this.notificationService = notificationService;
     }
 
@@ -253,6 +258,68 @@ public class LeaveServiceImpl implements LeaveService {
         leaveRepository.delete(leave);
     }
 
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<LeaveResponse> getTeamLeaves(String managerEmail) {
+        Employee manager = getAuthorizedManager(managerEmail);
+
+        return leaveRepository
+                .findByEmployee_Manager_IdOrderByCreatedAtDesc(manager.getId())
+                .stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    public LeaveResponse reviewTeamLeave(
+            String managerEmail,
+            Long leaveId,
+            LeaveReviewRequest request
+    ) {
+        Employee manager = getAuthorizedManager(managerEmail);
+        Leave leave = getLeaveOrThrow(leaveId);
+
+        Employee employee = leave.getEmployee();
+
+        if (employee.getManager() == null
+                || !manager.getId().equals(employee.getManager().getId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "You can only review leave requests from your assigned team"
+            );
+        }
+
+        return reviewLeave(leaveId, request);
+    }
+
+    private Employee getAuthorizedManager(String managerEmail) {
+        if (managerEmail == null || managerEmail.isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Manager authentication is required"
+            );
+        }
+
+        var user = userRepository.findByEmail(managerEmail)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED,
+                        "Authenticated manager account not found"
+                ));
+
+        if (user.getRole() != UserRole.MANAGER) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Only managers can access team leave records"
+            );
+        }
+
+        return employeeRepository.findByEmail(managerEmail)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Manager employee profile not found"
+                ));
+    }
     private void validateRequest(LeaveRequest request) {
 
         if (request == null) {

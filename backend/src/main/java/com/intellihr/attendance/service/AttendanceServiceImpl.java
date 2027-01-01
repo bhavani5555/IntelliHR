@@ -5,6 +5,8 @@ import com.intellihr.attendance.dto.AttendanceResponse;
 import com.intellihr.attendance.entity.Attendance;
 import com.intellihr.attendance.entity.AttendanceStatus;
 import com.intellihr.attendance.repository.AttendanceRepository;
+import com.intellihr.auth.entity.UserRole;
+import com.intellihr.auth.repository.UserRepository;
 import com.intellihr.employee.entity.Employee;
 import com.intellihr.employee.repository.EmployeeRepository;
 
@@ -24,13 +26,16 @@ public class AttendanceServiceImpl implements AttendanceService {
 
     private final AttendanceRepository attendanceRepository;
     private final EmployeeRepository employeeRepository;
+    private final UserRepository userRepository;
 
     public AttendanceServiceImpl(
             AttendanceRepository attendanceRepository,
-            EmployeeRepository employeeRepository
+            EmployeeRepository employeeRepository,
+            UserRepository userRepository
     ) {
         this.attendanceRepository = attendanceRepository;
         this.employeeRepository = employeeRepository;
+        this.userRepository = userRepository;
     }
 
     @Override
@@ -157,6 +162,36 @@ public class AttendanceServiceImpl implements AttendanceService {
                 .toList();
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<AttendanceResponse> getTeamAttendance(String managerEmail) {
+
+        if (managerEmail == null || managerEmail.isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Authenticated manager email is required"
+            );
+        }
+
+        boolean isManager = userRepository.findByEmail(managerEmail)
+                .map(user -> user.getRole() == UserRole.MANAGER)
+                .orElse(false);
+
+        if (!isManager) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Only managers can access team attendance"
+            );
+        }
+
+        Employee manager = getEmployeeByEmail(managerEmail);
+
+        return attendanceRepository
+                .findByEmployee_Manager_IdOrderByAttendanceDateDesc(manager.getId())
+                .stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
     @Override
     @Transactional(readOnly = true)
     public List<AttendanceResponse> getAttendanceByDate(LocalDate date) {
@@ -303,3 +338,4 @@ public class AttendanceServiceImpl implements AttendanceService {
         );
     }
 }
+

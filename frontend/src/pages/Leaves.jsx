@@ -28,6 +28,7 @@ function Leaves({ onLeavesUpdated }) {
   const currentUser = getStoredUser()
   const userRole = currentUser.role?.replace('ROLE_', '').toUpperCase()
   const isEmployee = userRole === 'EMPLOYEE'
+  const isManager = userRole === 'MANAGER'
 
   const [leaves, setLeaves] = useState([])
   const [employeeId, setEmployeeId] = useState(null)
@@ -72,6 +73,9 @@ function Leaves({ onLeavesUpdated }) {
         )
 
         setLeaves(Array.isArray(response.data) ? response.data : [])
+      } else if (isManager) {
+        const response = await api.get('/api/leaves/team')
+        setLeaves(Array.isArray(response.data) ? response.data : [])
       } else {
         const response = await api.get('/api/leaves')
         setLeaves(Array.isArray(response.data) ? response.data : [])
@@ -90,6 +94,10 @@ function Leaves({ onLeavesUpdated }) {
     try {
       setBalanceError('')
       const year = new Date().getFullYear()
+      if (isManager) {
+        setLeaveBalances([])
+        return
+      }
       const endpoint = isEmployee
         ? '/api/leaves/balance/me?year=' + year
         : '/api/leaves/balances?year=' + year
@@ -136,7 +144,7 @@ function Leaves({ onLeavesUpdated }) {
       setSuccess('')
 
       await api.patch(
-        `/api/leaves/${selectedLeave.id}/review`,
+        `/api/leaves/${selectedLeave.id}/${isManager ? 'manager-review' : 'review'}`,
         {
           status: reviewStatus,
           reviewerRemarks: reviewerRemarks.trim() || null,
@@ -342,11 +350,11 @@ function Leaves({ onLeavesUpdated }) {
     <div className="leaves-page">
       <div className="leaves-header">
         <div>
-          <h1>{isEmployee ? 'My Leave Management' : 'Leave Management'}</h1>
+          <h1>{isEmployee ? 'My Leave Management' : isManager ? 'Team Leave Management' : 'Leave Management'}</h1>
           <p>
             {isEmployee
               ? 'Apply for leave and track your leave requests.'
-              : 'Track and manage employee leave requests.'}
+              : isManager ? 'Review leave requests from your direct reports.' : 'Track and manage employee leave requests.'}
           </p>
         </div>
 
@@ -419,7 +427,7 @@ function Leaves({ onLeavesUpdated }) {
         </div>
       </div>
 
-      <section className="leave-balance-section">
+      {!isManager && ( <section className="leave-balance-section">
         <div className="leave-balance-heading">
           <div>
             <h2>{isEmployee ? 'My Leave Balance' : 'Employee Leave Balances'}</h2>
@@ -622,7 +630,7 @@ function Leaves({ onLeavesUpdated }) {
               </div>
             )}
           </>        )}
-      </section>
+      </section> )}
       <div className="leaves-content-card">
         <div className="leaves-toolbar">
           <div>
@@ -630,7 +638,7 @@ function Leaves({ onLeavesUpdated }) {
             <p>
               {isEmployee
                 ? 'Your leave applications and their current status.'
-                : 'Employee leave applications'}
+                : isManager ? 'Leave applications from your team members.' : 'Employee leave applications'}
             </p>
           </div>
 

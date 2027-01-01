@@ -13,24 +13,28 @@ public interface PerformanceReviewRepository
     List<PerformanceReview> findAllByOrderByReviewDateDesc();
 
     List<PerformanceReview> findByEmployeeIdOrderByReviewDateDesc(
-        Long employeeId
+            Long employeeId
     );
 
     List<PerformanceReview> findByReviewerIdOrderByReviewDateDesc(
-        Long reviewerId
+            Long reviewerId
     );
 
     List<PerformanceReview> findByStatusOrderByReviewDateDesc(
-        ReviewStatus status
+            ReviewStatus status
+    );
+
+    List<PerformanceReview> findByEmployee_Manager_IdOrderByReviewDateDesc(
+            Long managerId
     );
 
     Optional<PerformanceReview> findByEmployeeIdAndReviewPeriod(
-        Long employeeId,
-        String reviewPeriod
+            Long employeeId,
+            String reviewPeriod
     );
 
     boolean existsByEmployeeIdAndReviewPeriod(
-        Long employeeId,
-        String reviewPeriod
+            Long employeeId,
+            String reviewPeriod
     );
 }

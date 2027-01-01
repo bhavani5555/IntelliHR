@@ -16,6 +16,8 @@ public interface EmployeeService {
 
     List<EmployeeResponse> getAllEmployees(boolean active);
 
+    List<EmployeeResponse> getTeamEmployees(String managerEmail);
+
     Page<EmployeeResponse> getEmployees(boolean active, Pageable pageable);
 
     Page<EmployeeResponse> searchEmployees(

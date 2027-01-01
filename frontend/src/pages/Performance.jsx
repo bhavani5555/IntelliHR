@@ -50,6 +50,9 @@ function Performance() {
 
   const role = user?.role?.replace('ROLE_', '').toUpperCase()
   const isManagement = ['ADMIN', 'HR'].includes(role)
+  const isManager = role === 'MANAGER'
+  const canCreateReview = isManagement || isManager
+  const canViewTeamReviews = isManagement || isManager
 
   const loadReviews = async () => {
     setLoading(true)
@@ -58,10 +61,12 @@ function Performance() {
     try {
       let response
 
-      if (isManagement) {
+      if (isManager) {
+        response = await api.get('/api/performance-reviews/team')
+      } else if (isManagement) {
         response = await api.get('/api/performance-reviews')
       } else {
-         // Fetch only the authenticated employee's own profile.
+        // Fetch only the authenticated employee's own profile.
         const employeeResponse = await api.get('/api/employees/me/profile')
         const employee = employeeResponse.data
 
@@ -90,6 +95,12 @@ function Performance() {
 
   const loadEmployees = async () => {
     try {
+      if (isManager) {
+        const response = await api.get('/api/employees/team')
+        setEmployees(response.data || [])
+        return
+      }
+
       const response = await api.get('/api/employees/search', {
         params: {
           page: 0,
@@ -109,7 +120,7 @@ function Performance() {
   useEffect(() => {
     loadReviews()
 
-    if (isManagement) {
+    if (canCreateReview) {
       loadEmployees()
     }
   }, [])
@@ -126,12 +137,19 @@ function Performance() {
     setMessage('')
 
     try {
-      await api.post('/api/performance-reviews', {
+      const payload = {
         ...form,
         employeeId: Number(form.employeeId),
-        reviewerId: Number(form.reviewerId),
         overallRating: Number(form.overallRating),
-      })
+      }
+
+      if (isManager) {
+        delete payload.reviewerId
+        await api.post('/api/performance-reviews/team', payload)
+      } else {
+        payload.reviewerId = Number(form.reviewerId)
+        await api.post('/api/performance-reviews', payload)
+      }
 
       setMessage('Performance review created successfully.')
       setForm(initialForm)
@@ -146,7 +164,6 @@ function Performance() {
       setSaving(false)
     }
   }
-
   const handleSubmitReview = async (id) => {
     setError('')
     setMessage('')
@@ -214,7 +231,7 @@ function Performance() {
   }
 
   const formatDate = (value) => {
-    if (!value) return '—'
+    if (!value) return '-'
 
     return new Date(`${value}T00:00:00`).toLocaleDateString('en-IN', {
       day: '2-digit',
@@ -242,7 +259,7 @@ function Performance() {
             Refresh
           </button>
 
-          {isManagement && (
+          {canViewTeamReviews && (
             <button
               className="performance-primary"
               onClick={() => {
@@ -346,9 +363,9 @@ function Performance() {
             <table className="performance-table">
               <thead>
                 <tr>
-                  {isManagement && <th>EMPLOYEE</th>}
+                  {canViewTeamReviews && <th>EMPLOYEE</th>}
                   <th>REVIEW PERIOD</th>
-                  {isManagement && <th>REVIEWER</th>}
+                  {canViewTeamReviews && <th>REVIEWER</th>}
                   <th>RATING</th>
                   <th>REVIEW DATE</th>
                   <th>STATUS</th>
@@ -359,7 +376,7 @@ function Performance() {
               <tbody>
                 {filteredReviews.map((review) => (
                   <tr key={review.id}>
-                    {isManagement && (
+                    {canViewTeamReviews && (
                       <td>
                         <strong>{review.employeeName}</strong>
                         <span className="performance-subtext">
@@ -370,7 +387,7 @@ function Performance() {
 
                     <td>{review.reviewPeriod}</td>
 
-                    {isManagement && <td>{review.reviewerName}</td>}
+                    {canViewTeamReviews && <td>{review.reviewerName}</td>}
 
                     <td>
                       <span className="performance-rating">
@@ -407,7 +424,7 @@ function Performance() {
                           </button>
                         )}
 
-                        {!isManagement && review.status === 'SUBMITTED' && (
+                        {role === 'EMPLOYEE' && review.status === 'SUBMITTED' && (
                           <button
                             className="performance-acknowledge"
                             onClick={() => openRemarks(review)}
@@ -455,7 +472,7 @@ function Performance() {
                     <option value="">Select employee</option>
                     {employees.map((employee) => (
                       <option key={employee.id} value={employee.id}>
-                        {employee.firstName} {employee.lastName} — {employee.department}
+                        {employee.firstName} {employee.lastName} - {employee.department}
                       </option>
                     ))}
                   </select>
@@ -498,11 +515,11 @@ function Performance() {
                     onChange={updateForm}
                     required
                   >
-                    <option value={1}>1 — Needs improvement</option>
-                    <option value={2}>2 — Below expectations</option>
-                    <option value={3}>3 — Meets expectations</option>
-                    <option value={4}>4 — Exceeds expectations</option>
-                    <option value={5}>5 — Outstanding</option>
+                    <option value={1}>1 - Needs improvement</option>
+                    <option value={2}>2 - Below expectations</option>
+                    <option value={3}>3 - Meets expectations</option>
+                    <option value={4}>4 - Exceeds expectations</option>
+                    <option value={5}>5 - Outstanding</option>
                   </select>
                 </label>
 
@@ -582,7 +599,7 @@ function Performance() {
             <div className="performance-modal-header">
               <div>
                 <h3>Performance Review Details</h3>
-                <p>{selectedReview.employeeName} · {selectedReview.reviewPeriod}</p>
+                <p>{selectedReview.employeeName} Â· {selectedReview.reviewPeriod}</p>
               </div>
               <button
                 className="performance-modal-close"
@@ -714,3 +731,5 @@ function Performance() {
 }
 
 export default Performance
+
+

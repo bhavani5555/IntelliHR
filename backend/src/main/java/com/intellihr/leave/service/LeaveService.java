@@ -22,6 +22,14 @@ public interface LeaveService {
 
     LeaveResponse reviewLeave(Long id, LeaveReviewRequest request);
 
+    List<LeaveResponse> getTeamLeaves(String managerEmail);
+
+    LeaveResponse reviewTeamLeave(
+            String managerEmail,
+            Long leaveId,
+            LeaveReviewRequest request
+    );
+
     LeaveResponse cancelLeave(Long id);
 
     void deleteLeave(Long id);

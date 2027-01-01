@@ -47,6 +47,8 @@ public record EmployeeRequest(
 
     @NotBlank(message = "Address is required")
     @Size(max = 500, message = "Address cannot exceed 500 characters")
-    String address
+    String address,
+
+    Long managerId
 
 ) {}

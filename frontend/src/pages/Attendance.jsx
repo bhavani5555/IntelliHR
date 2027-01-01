@@ -18,6 +18,7 @@ function Attendance() {
   const storedUser = JSON.parse(localStorage.getItem('intellihr_user') || '{}')
   const userRole = storedUser.role?.replace('ROLE_', '').toUpperCase()
   const isEmployee = userRole === 'EMPLOYEE'
+  const isManager = userRole === 'MANAGER'
   const isAdmin = userRole === 'ADMIN'
   const canManage = ['ADMIN', 'HR'].includes(userRole)
 
@@ -56,6 +57,8 @@ function Attendance() {
         response = await api.get(
           `/api/attendance/employee/${profileResponse.data.id}`
         )
+      } else if (isManager) {
+        response = await api.get('/api/attendance/team')
       } else {
         response = await api.get('/api/attendance')
       }
@@ -72,7 +75,7 @@ function Attendance() {
     } finally {
       setLoading(false)
     }
-  }, [isEmployee])
+  }, [isEmployee, isManager])
 
   const loadEmployees = useCallback(async () => {
     if (!canManage) return
@@ -260,11 +263,11 @@ function Attendance() {
     <div className="attendance-page">
       <div className="attendance-heading">
         <div>
-          <h2>{isEmployee ? 'My Attendance' : 'Attendance Management'}</h2>
+          <h2>{isEmployee ? 'My Attendance' : isManager ? 'Team Attendance' : 'Attendance Management'}</h2>
           <p>
             {isEmployee
               ? 'Record your daily check-in and check-out and review your attendance.'
-              : 'Monitor employee attendance, review records and correct attendance details.'}
+              : isManager ? 'Monitor attendance records for your direct reports.' : 'Monitor employee attendance, review records and correct attendance details.'}
           </p>
         </div>
 

@@ -9,7 +9,7 @@ import {
 import api from '../services/api'
 
 function formatDate(value) {
-  if (!value) return 'Ã¢â‚¬â€'
+  if (!value) return '-'
 
   return new Date(value).toLocaleDateString('en-IN', {
     day: 'numeric',
@@ -193,27 +193,27 @@ function EmployeeDashboard({ user, notifications = [] }) {
         <div className="employee-profile-details">
           <div>
             <span>Employee Name</span>
-            <strong>{employeeName || 'Ã¢â‚¬â€'}</strong>
+            <strong>{employeeName || '-'}</strong>
           </div>
 
           <div>
             <span>Email</span>
-            <strong>{profile?.email || user?.email || 'Ã¢â‚¬â€'}</strong>
+            <strong>{profile?.email || user?.email || '-'}</strong>
           </div>
 
           <div>
             <span>Department</span>
-            <strong>{profile?.department || 'Ã¢â‚¬â€'}</strong>
+            <strong>{profile?.department || '-'}</strong>
           </div>
 
           <div>
             <span>Designation</span>
-            <strong>{profile?.designation || 'Ã¢â‚¬â€'}</strong>
+            <strong>{profile?.designation || '-'}</strong>
           </div>
 
           <div>
             <span>Employee ID</span>
-            <strong>#{profile?.id ?? 'Ã¢â‚¬â€'}</strong>
+            <strong>#{profile?.id ?? '-'}</strong>
           </div>
 
           <div>
@@ -248,7 +248,7 @@ function EmployeeDashboard({ user, notifications = [] }) {
             <Wallet size={21} />
           </div>
           <p>Latest Net Salary</p>
-          <h2>{latestPayroll ? formatCurrency(latestPayroll.netSalary) : 'Ã¢â‚¬â€'}</h2>
+          <h2>{latestPayroll ? formatCurrency(latestPayroll.netSalary) : '-'}</h2>
           <span>
             {latestPayroll
               ? `${latestPayroll.month}/${latestPayroll.year}`
@@ -289,7 +289,7 @@ function EmployeeDashboard({ user, notifications = [] }) {
                   <div>
                     <strong>{formatDate(item.attendanceDate)}</strong>
                     <span>
-                      {item.checkInTime || 'Ã¢â‚¬â€'} Ã¢â‚¬â€œ {item.checkOutTime || 'Ã¢â‚¬â€'}
+                      {item.checkInTime || '-'} - {item.checkOutTime || '-'}
                     </span>
                   </div>
                   <StatusBadge status={item.status} />
@@ -319,7 +319,7 @@ function EmployeeDashboard({ user, notifications = [] }) {
                   <div>
                     <strong>{item.leaveType || 'Leave'}</strong>
                     <span>
-                      {formatDate(item.startDate)} Ã¢â‚¬â€œ {formatDate(item.endDate)}
+                      {formatDate(item.startDate)} - {formatDate(item.endDate)}
                     </span>
                   </div>
                   <StatusBadge status={item.status} />
@@ -413,7 +413,7 @@ function EmployeeDashboard({ user, notifications = [] }) {
       </section>
 
       <footer className="dashboard-footer">
-        <span>Ã‚Â© 2026 IntelliHR. All rights reserved.</span>
+        <span>- 2026 IntelliHR. All rights reserved.</span>
         <span>People first. Progress together.</span>
       </footer>
 

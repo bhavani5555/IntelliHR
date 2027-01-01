@@ -41,10 +41,30 @@ public class PerformanceReviewController {
                 .body(reviewService.createReview(request));
     }
 
+    @PostMapping("/team")
+    @PreAuthorize("hasRole('MANAGER')")
+    public ResponseEntity<PerformanceReviewResponse> createTeamReview(
+            @Valid @RequestBody PerformanceReviewRequest request,
+            Authentication authentication) {
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(reviewService.createTeamReview(
+                        authentication.getName(), request));
+    }
+
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'HR')")
     public ResponseEntity<List<PerformanceReviewResponse>> getAllReviews() {
         return ResponseEntity.ok(reviewService.getAllReviews());
+    }
+
+    @GetMapping("/team")
+    @PreAuthorize("hasRole('MANAGER')")
+    public ResponseEntity<List<PerformanceReviewResponse>> getTeamReviews(
+            Authentication authentication) {
+
+        return ResponseEntity.ok(
+                reviewService.getTeamReviews(authentication.getName()));
     }
 
     @GetMapping("/{id}")
@@ -132,13 +152,6 @@ public class PerformanceReviewController {
         Employee employee = employeeRepository.findById(employeeId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Employee not found"));
-
-        System.out.println("========== PERFORMANCE OWNERSHIP DEBUG ==========");
-        System.out.println("Employee ID: " + employeeId);
-        System.out.println("Employee email: " + employee.getEmail());
-        System.out.println("Authenticated username: " + authentication.getName());
-        System.out.println("Authenticated roles: " + authentication.getAuthorities());
-        System.out.println("==================================================");
 
         if (!employee.getEmail().equalsIgnoreCase(authentication.getName())) {
             throw new ResponseStatusException(

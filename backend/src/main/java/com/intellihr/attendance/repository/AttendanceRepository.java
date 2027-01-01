@@ -25,4 +25,9 @@ public interface AttendanceRepository
     );
 
     List<Attendance> findByAttendanceDate(LocalDate attendanceDate);
+
+    List<Attendance> findByEmployee_Manager_IdOrderByAttendanceDateDesc(
+            Long managerId
+    );
 }
+

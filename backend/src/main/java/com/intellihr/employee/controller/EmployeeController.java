@@ -99,6 +99,16 @@ public class EmployeeController {
         return ResponseEntity.ok(employeeService.getDepartmentStatistics());
     }
 
+    @GetMapping("/team")
+    @PreAuthorize("hasRole('MANAGER')")
+    public ResponseEntity<List<EmployeeResponse>> getTeamEmployees(
+            Authentication authentication) {
+
+        return ResponseEntity.ok(
+                employeeService.getTeamEmployees(authentication.getName())
+        );
+    }
+
     @GetMapping("/me/profile")
     @PreAuthorize("hasRole('EMPLOYEE')")
     public ResponseEntity<EmployeeResponse> getMyProfile(

@@ -11,7 +11,14 @@ public interface PerformanceReviewService {
 
     PerformanceReviewResponse createReview(PerformanceReviewRequest request);
 
+    PerformanceReviewResponse createTeamReview(
+            String managerEmail,
+            PerformanceReviewRequest request
+    );
+
     List<PerformanceReviewResponse> getAllReviews();
+
+    List<PerformanceReviewResponse> getTeamReviews(String managerEmail);
 
     PerformanceReviewResponse getReviewById(Long id);
 
@@ -24,8 +31,8 @@ public interface PerformanceReviewService {
     PerformanceReviewResponse submitReview(Long id);
 
     PerformanceReviewResponse acknowledgeReview(
-        Long id,
-        ReviewStatusUpdateRequest request
+            Long id,
+            ReviewStatusUpdateRequest request
     );
 
     void deleteReview(Long id);

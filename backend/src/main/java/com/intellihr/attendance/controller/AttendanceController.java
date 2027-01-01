@@ -78,6 +78,15 @@ public class AttendanceController {
         return ResponseEntity.ok(attendanceService.getAttendanceById(id));
     }
 
+    @GetMapping("/team")
+    @PreAuthorize("hasRole('MANAGER')")
+    public ResponseEntity<List<AttendanceResponse>> getTeamAttendance(
+            Authentication authentication
+    ) {
+        return ResponseEntity.ok(
+                attendanceService.getTeamAttendance(authentication.getName())
+        );
+    }
     @GetMapping("/employee/{employeeId}")
     @PreAuthorize("hasAnyRole('ADMIN', 'HR', 'EMPLOYEE')")
     public ResponseEntity<List<AttendanceResponse>> getEmployeeAttendance(

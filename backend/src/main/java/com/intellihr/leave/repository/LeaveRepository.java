@@ -30,4 +30,5 @@ public interface LeaveRepository extends JpaRepository<Leave, Long> {
             LocalDate endDate,
             LocalDate startDate
     );
+    List<Leave> findByEmployee_Manager_IdOrderByCreatedAtDesc(Long managerId);
 }

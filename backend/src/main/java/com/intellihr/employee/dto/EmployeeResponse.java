@@ -14,6 +14,8 @@ public record EmployeeResponse(
     LocalDate dateOfBirth,
     LocalDate joiningDate,
     String address,
-    boolean active
+    boolean active,
+    Long managerId,
+    String managerName
 
 ) {}

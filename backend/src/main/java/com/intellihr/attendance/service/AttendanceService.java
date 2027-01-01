@@ -20,6 +20,8 @@ public interface AttendanceService {
 
     List<AttendanceResponse> getEmployeeAttendance(Long employeeId);
 
+    List<AttendanceResponse> getTeamAttendance(String managerEmail);
+
     List<AttendanceResponse> getAttendanceByDate(LocalDate date);
 
     AttendanceResponse updateAttendance(
